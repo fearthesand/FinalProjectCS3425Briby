@@ -11,4 +11,28 @@ function getDB(): PDO {
     }
     return $pdo;
 }
+
+function registerCustomer(string $username, string $password, string $firstName, string $lastName, string $email, string $address): bool {
+    $pdo = getDB();
+    $stmt = $pdo->prepare("SELECT COUNT(*) FROM Customer WHERE username = ?");
+    #stmt->execute([$username]);
+    if ($stmt->fetchColumn() > 0) {
+        return false;
+    }
+
+    $nextId = (int)$pdo->query("SELECT COALESCE(MAX(customerID), 0) + 1 FROM Customer")->fetchColumn();
+    $hash = hash('sha256', $password);
+
+    $insert = $pdo->prepare("
+        INSERT INTO Customer (customerID, username, password_hash, firstName, lastName, email, shippingAddress)
+        VALUES (?, ?, ?, ?, ?, ?, ?)
+    ");
+    return $insert->execute([$nextId, $username, $hash, $firstName, $lastName, $email, $address]);
+}
+
+function getCaterogies(): array {
+    return getDB()->query("SELECT * FROM Category ORDER BY categoryName")->fetchAll();
+}
+
+
 ?>
