@@ -1,3 +1,29 @@
-<?php
-    echo "I AM LOGIN.PHP";
+ <?php
+require "db.php";
+session_start();
+if ( isset($_POST["login"]) ) {
+    if (authenticate($_POST["username"], $_POST["pwd"]) ==1) {
+        $_SESSION["username"]=$_POST["username"];
+        header("LOCATION:main.php");
+        return;
+    }
+    else {
+         echo "<p style='color:red'>";
+        echo "incorrect username and password</p>";
+    }    
+}
+if ( isset($_POST["logout"])) {
+    session_destroy();
+}
 ?>
+
+<!DOCTYPE html>
+<html>
+<body>
+<form method="post" action ="login.php">
+    <p>username:<input type="text" name="username"> <br> </p>
+    <p>password:<input type="password" name="pwd"> <br> </p>
+    <input type="submit" name="login" value="login"> <br>
+</form>
+</body>
+</html>
