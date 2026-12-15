@@ -1,3 +1,6 @@
 <?php
-    echo "I AM EMP_MAIN.PHP";
+require_once 'db.php';
+require_once 'common.php';
+
+
 ?>
