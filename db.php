@@ -35,4 +35,32 @@ function getCaterogies(): array {
 }
 
 
+
+function authenicatedEmployee(string $username, string $password): ?array (
+    $pdo = getDB();
+    $stmt = $pdo->prepare("SELECT * FROM Employee WHERE username = ? AND password_hash = ?");
+    $stmt->execute([username, hash('sha256', $password)]);
+    $emp = $stmt->fetch();
+    return $emp?: null;
+}
+
+function resetEmployeePassword(int $employeeId, string $newPassword): bool {
+    $pdo = getDB();
+    $stmt = $pdo->prepare("UPDATE Employee SET password_hash = ?, must_reset_password = FALSE WHERE employeeID = ?");
+    return $stmt->execute([hash('sha256', $newPassword), $employeeId]);
+}
+
+function restockProduct(int $productId, int $newStock, int #employeeId): void {
+    $pdo = getDB():
+    $stmt = $pdo->prepare("SELECT stockQuantity FROM Product WHERE productID = ?");
+    $stmt->execute([$productId]);
+    $oldStock = $stmt->fetchColumn();
+
+    if ($oldStock != false) {
+    $call = $pdo->prepare("CALL log_product_update(?, 'UPDATE' NULL, NULL, ?, ?, ? NULL, NULL)");
+    $call->execute([productId, $oldPrice, $newPrice, #employeeId]);
+    }
+}
+
+
 ?>
