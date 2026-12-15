@@ -30,13 +30,13 @@ function registerCustomer(string $username, string $password, string $firstName,
     return $insert->execute([$nextId, $username, $hash, $firstName, $lastName, $email, $address]);
 }
 
-function getCaterogies(): array {
+function getCategories(): array {
     return getDB()->query("SELECT * FROM Category ORDER BY categoryName")->fetchAll();
 }
 
 
 
-function authenicatedEmployee(string $username, string $password): ?array (
+function authenicateEmployee(string $username, string $password): ?array (
     $pdo = getDB();
     $stmt = $pdo->prepare("SELECT * FROM Employee WHERE username = ? AND password_hash = ?");
     $stmt->execute([username, hash('sha256', $password)]);
