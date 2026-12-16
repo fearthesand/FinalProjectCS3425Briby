@@ -79,4 +79,12 @@
         $statement->bindValue(":pass", hash('sha256', $password));
         $statement->execute();
     }
+
+    function updatePasswordEmp($username, $password): void {
+        $dbh = connectDB();
+        $statement = $dbh->prepare("UPDATE Employee SET password_hash = :pass WHERE username = :username");
+        $statement->bindValue(":username", $username);
+        $statement->bindValue(":pass", hash('sha256', $password));
+        $statement->execute();
+    }
 ?>
