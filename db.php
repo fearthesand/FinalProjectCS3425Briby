@@ -65,6 +65,16 @@ function updateCartQuantity($customerId, $productId, $qty) {
     $stmt = connectDB()->prepare("UPDATE has_in_cart SET quantity = ? WHERE customerID = ? AND productID = ?");
     $stmt->execute([$qty, $customerId, $productId]);
 }
+
+function addToCart($customerId, $productId, $qty) {
+    if ($qty <= 0) return;
+    $stmt = connectDB()->prepare("
+        INSERT INTO has_in_cart (productID, customerID, quantity)
+        VALUES (?, ?, ?)
+        ON DUPLICATE KEY UPDATE quantity = quantity + VALUES(quantity)
+    ");
+    $stmt->execute([$productId, $customerId, $qty]);
+}
     
 
 function authenicatedEmployee($user, $passwd) {
