@@ -1,9 +1,10 @@
 <?php
 require_once 'db.php';
 require_once 'common.php';
+session_start();
 
-requireEmployee();
 $employeeId = (int)$_SESSION['user_id'];
+requireEmployee();
 
 $flashSuccess = '';
 $flashError = '';
