@@ -26,20 +26,13 @@
         }
     }
 
-    function displayItems($category): array{
-        $dbh = connectDB();
-        $statement = $dbh->prepare("SELECT categoryID FROM Category WHERE categoryName = :catName");
-        $statement->bindValue(":catName", $category);
-        $statement->execute();
-        $categoryID = $statement->fetchAll();
-        
-        $statement = $dbh->prepare("SELECT `name`, price, `description` FROM Product WHERE categoryID = :categoryID
-                                        AND inDiscontinued = false");
-        $statement->bindValue(":categoryID", $categoryID[0][0]);
-        $statement->execute();
-        $items = $statement->fetchAll();
-        return $items;
-        $dbh = null;
+    function displayItems($categoryName) {
+        $stmt = connectDB()->prepare("
+            SELECT p.name, p.price, p.description, p.productID
+            FROM Product p
+            JOIN Category c ON p.categoryID = c.categoryID
+            WHERE c.categoryName = ? AND p.inDiscontinued = FALSE
+            ORDER BY p.productID
     }
 
     function displayOrders($username): void{
