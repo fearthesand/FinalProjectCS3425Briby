@@ -1,5 +1,8 @@
 <?php
  require "db.php";
+ if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
     if (isset($_POST['Cancel'])) {
         header("LOCATION:cust_main.php");
     }
@@ -29,6 +32,7 @@
                  $statement->bindParam(":shipping", $_POST['address']);
                  $statement->execute();
                  $dbh=null;
+                 $_SESSION["Customer"]="Customer";
                  header("LOCATION:login.php");
             }
             $dbh=null;

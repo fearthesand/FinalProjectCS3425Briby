@@ -87,7 +87,7 @@
 <!DOCTYPE html>
 <html>
 <body>
-    <span>Welcome to our shop!</span>
+    <span>Welcome to HYBER NATION!</span>
     <form method="post" style="display: inline;">
     <input type="submit" name="Shop" value="Shop">
     <input type="submit" name="Login" value="Login">
