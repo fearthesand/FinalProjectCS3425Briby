@@ -1,9 +1,8 @@
 <?php
     require "db.php";
-    session_start();
-    if (isset($_POST["Go"])) {
-        echo $_POST["category"];
-        exit;
+    require "common.php";
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
     }
     if (isset($_POST["Login"])) {
         $_SESSION["Customer"]="Customer";
@@ -11,6 +10,18 @@
     }
     if (isset($_POST["Register"])) {
         header("LOCATION:reg.php");
+    }
+    if (isset($_POST["Orders"])) {
+        echo "username";
+        displayOrders($_SESSION["username"]);
+        ?>
+        <br>
+        <form method="post">
+        <input type="submit" name="Back to Main Page" value="Back to Main Page">
+        </form>
+
+        <?php
+        exit;
     }
     if (isset($_SESSION["username"]) ) {
         $dbh = connectDB();
@@ -39,7 +50,7 @@
     if (isset($_SESSION["username"]) ) {
         ?>
         <input type="submit" name="Cart" value="Cart">
-        <input type="submit" name="My Orders" value="My Orders">
+        <input type="submit" name="Orders" value="Orders">
         <input type="submit" name="Change Password" value="Change Password">
         <?php
     }
@@ -56,8 +67,18 @@
     </select>
     <input type="submit" name="Go" value="Go">
     </form> <br>
-    
+
     <?php
+    if (isset($_POST["Go"])) {
+        $items = displayItems($_POST["category"]);
+        echo "<pre> NAME \t\t DESCRIPTION \t\t PRICE\n"; 
+        foreach ($items as $item) {
+            echo $item[0] . "\t\t" . $item[2] ."\t\t$" . $item[1];
+            echo "<br>";
+        }
+        echo "<br><br>";
+    }
+
     if (!isset($_SESSION["username"])) {
         ?>
         <form method="post">

@@ -3,9 +3,10 @@
         session_start();
     }
 
-        function e(?string $str): string {
-            return htmlspecialchars((string)$str, ENT_QUOTES, 'UTF-8');
-        }
+    function e(?string $str): string {
+        return htmlspecialchars((string)$str, ENT_QUOTES, 'UTF-8');
+    }
+
     function requireCustomer(): void {
         if (($_SESSION['role'] ?? '') !== 'customer' || empty($_SESSION['user_id'])) {
             header('Location: login.php?role=customer');
@@ -23,5 +24,40 @@
             header('Location: login.php?action=reset_emp');
             exit;
         }
+    }
+
+    function displayItems($category): array{
+        $dbh = connectDB();
+        $statement = $dbh->prepare("SELECT categoryID FROM Category WHERE categoryName = :catName");
+        $statement->bindValue(":catName", $category);
+        $statement->execute();
+        $categoryID = $statement->fetchAll();
+        
+        $statement = $dbh->prepare("SELECT `name`, price, `description` FROM Product WHERE categoryID = :categoryID
+                                        AND inDiscontinued = false");
+        $statement->bindValue(":categoryID", $categoryID[0][0]);
+        $statement->execute();
+        $items = $statement->fetchAll();
+        return $items;
+        $dbh = null;
+    }
+
+    function displayOrders($username): void{
+        $dbh = connectDB();
+        $statement = $dbh->prepare("SELECT customerID FROM Customer WHERE username = :username");
+        $statement->bindValue(":username", $username);
+        $statement->execute();
+        $customerID = $statement->fetchAll();
+
+        $statement = $statement = $dbh->prepare("SELECT orderID, `timestamp`, orderStatus, totalAmount FROM `Order` AS o JOIN ProductHistory USING (orderID) where o.customerId = :customerID");
+        $statement->bindValue(":customerID", $customerID[0][0]);
+        $statement->execute();
+        $orders = $statement->fetchAll();
+        foreach ($orders as $order){
+            foreach ($order as $orde) {
+                echo $orde . "  ";
+            }
+            echo "<br>";   
+        }       
     }
 ?>
