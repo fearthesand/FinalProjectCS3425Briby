@@ -34,7 +34,7 @@ if ( isset($_POST["login"]) ) {
         }
     }    
     if (isset($_SESSION["Employee"]) || isset($_SESSION["Emp"])) {
-        $emp = authenticateEmployee($_POST["username"], $_POST["pwd"]);
+        $emp = authenicateEmployee($_POST["username"], $_POST["pwd"]);
         if ($emp) {
             $_SESSION["Employee"] = "Employee";
             $_SESSION["employeeID"] = (int)$emp["employeeID"];
