@@ -37,7 +37,7 @@ function authenicatedEmployee($user, $passwd) {
     try {
         $dbh = connectDB();
         $hashed = hash('sha256', $passwd);
-        $statement = $dbh->prepare("SELECT employeeID FROM Employee " .
+        $statement = $dbh->prepare("SELECT count(*) FROM Employee " .
                     "WHERE username = :username AND password_hash = :password");
         $statement->bindParam(":username", $user);
         $statement->bindParam(":password", $hashed);
@@ -45,7 +45,6 @@ function authenicatedEmployee($user, $passwd) {
         $row = $statement->fetch();
         $dbh = null;
         return $row[0];
-
     }
     catch (PDOException $e) {
         print "Error!" . $e->getMessage() . "<br/>";

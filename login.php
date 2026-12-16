@@ -1,6 +1,8 @@
  <?php
 require "db.php";
 session_start();
+print_r($_SESSION);
+print_r($_POST);
 if ( isset($_POST["login"]) ) {
     if (isset($_SESSION["Customer"])) {
         if (authenicatedCust($_POST["username"], $_POST["pwd"]) == 1) {
