@@ -35,7 +35,9 @@ if ($isLoggedIn && $_SERVER["REQUEST_METHOD"] === "POST") {
 }
 
 $products = $isLoggedIn ? getAllProducts() : [];
-
+$selectedProd = isset($_GET["history_product_id"]) ? (int)$_GET["history_product_id"] : ($products[0]["productID"] ?? 0);
+$stockHistory = ($isLoggedIn && $selectedProd) ? getStockHistory($selectedProd) : [];
+$priceHistory = ($isLoggedIn && $selectedProd) ? getPriceHistory($selectedProd) : [];
 
 ?>
 
@@ -103,6 +105,19 @@ $products = $isLoggedIn ? getAllProducts() : [];
         </tr>
         <?php endforeach; ?>
     </table>
+
+    <form method="get">
+        <label><strong>Select Product for History Reports:</strong>
+            <select name="history_product_id">
+                <?php foreach ($products as $p): ?>
+                    <option value="<?= (int)$p["productID"] ?>" <?= $selectedProd === (int)$p["productID"] ? "selected" : "" ?>>
+                        #<?= (int)$p["productID"] ?> - <?= e($p["name"]) ?>
+                    </option>
+                <?php endforeach; ?>
+            </select>
+        </label>
+        <input type="submit" value="View History">
+    </form>
     
 <?php else: ?>
     <form method="post">
