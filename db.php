@@ -101,11 +101,11 @@ function insertNewProduct(string $name, string $desc, float $price, int $stock, 
 
 function getStockHistory(int $productID): array {
     $stmt = getDB()->prepare("
-        SELECT ph,historyID, ph,action, ph.timestamp, ph.oldStock, ph.newStock, e.username AS employeename, c.username AS customerName, ph.orderID
+        SELECT ph.historyID, ph.action, ph.timestamp, ph.oldStock, ph.newStock, e.username AS employeename, c.username AS customerName, ph.orderID
         FROM ProductHistory ph
         LEFT JOIN Employee e ON ph.employeeID = e.employeeID
-        LEFT JOIN Customer c ON ph,customerID = c.customerID
-        WHERE ph,productID = ? AND (ph.oldStock IS NOT NULL OR ph.newStock IS NOT NULL)
+        LEFT JOIN Customer c ON ph.customerID = c.customerID
+        WHERE ph.productID = ? AND (ph.oldStock IS NOT NULL OR ph.newStock IS NOT NULL)
         ORDER BY ph.timestamp DESC, ph.historyID DESC
     ");
     $stmt->execute([$productId]);
