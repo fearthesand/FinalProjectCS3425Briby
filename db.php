@@ -76,5 +76,16 @@ function restockProduct($productId, $newStock, $employeeId) {
     }
 }
 
+function changeProductPrice($productId, $newPrice, $employeeId) {
+    $pdo = connectDB();
+    $stmt = $pdo->prepare("SELECT price FROM Product WHERE productID = ?");
+    $stmt->execute([$productId]);
+    $oldPrice = $stmt->fetchColumn();
+
+    if ($oldPrice !== false) {
+        $call = $pdo->prepare("CALL log_product_update(?, 'UPDATE', ?, ?, NULL, NULL, ?, NULL, NULL)");
+        $call->execute([$productId, $oldPrice, $newPrice, $employeeId]);
+    }
+}
 
 ?>
