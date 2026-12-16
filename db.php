@@ -88,7 +88,7 @@ function changeProductPrice($productId, $newPrice, $employeeId) {
 }
 
 function getStockHistory($productId) {
-    $stmt = connectDB->prepare("
+    $stmt = connectDB()->prepare("
         SELECT ph.historyID, ph.action, ph.timestamp, ph.oldStock, ph.newStock, e.username AS employeeName, c.username AS customerName, ph.orderID
         FROM ProductHistory ph
         LEFT JOIN Employee e ON ph.employeeID = e.employeeIS
