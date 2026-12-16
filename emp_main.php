@@ -58,7 +58,7 @@ if ($isLoggedIn && $_SERVER["REQUEST_METHOD"] === "POST") {
             <th>Current Stock</th>
             <th>New Stock Quantity</th>
         </tr>
-        <php? foreach ($products as $p): ?>
+        <?php foreach ($products as $p): ?>
         <tr>
             <td>?= (int)$p["productID"] ?></td>
             <td>?= e($p["name"]) ?></td>
