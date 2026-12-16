@@ -118,6 +118,50 @@ $priceHistory = ($isLoggedIn && $selectedProd) ? getPriceHistory($selectedProd) 
         </label>
         <input type="submit" value="View History">
     </form>
+
+    <h3>Stock History</h3>
+    <table border="1">
+        <tr>
+            <th>Timestamp</th>
+            <th>Action</th>
+            <th>Old Stocks</th>
+            <th>New Stock</th>
+            <th>Employee / Customer</th>
+            <th>Order ID</th>
+        </tr>
+        <?php foreach ($stockHistory as $sh): ?>
+        <tr>
+            <td><?= e($sh["timestamp"]) ?></td>
+            <td><?= e($sh["action"]) ?></td>
+            <td><?= $sh["oldstock"] !== null ? (int)$sh["oldStock"] : "-" ?></td>
+            <td><?= $sh["newStock"] !== null ? (int)$sh["newStock"] : "-" ?></td>
+            <td><?= $sh["employeeName"] ? "Employee: " . e($sh["employeeName"]) : ($sh["customerName"] ? "Customer: " . e($sh["customerName"]) : "-") ?></td>
+            <td><?= $sh["orderID"] ? (int)$sh["orderID"] : "-" ?></td>
+        </tr>
+        <?php endforeach; ?>
+    </table>
+
+    <h4>Price History</h4>
+    <table border="1">
+        <tr>
+            <th>Timestamp</th>
+            <th>Action</th>
+            <th>Old Price</th>
+            <th>New Price</th>
+            <th>Percent Change</th>
+            <th>Employee</th>
+        </tr>
+        <?php foreach ($priceHistory as $ph): ?>
+        <tr>
+            <td><?= e($ph["timestamp"]) ?></td>
+            <td><?= e($ph["action"]) ?></td>
+            <td><?= $ph["oldPrice"] !== null ? "$" . number_format((float)$ph["oldPrice"], 2) : "-" ?></td>
+            <td><?= $ph["newPrice"] !== null ? "$" . number_format((float)$ph["newPrice"], 2) : "-" ?></td>
+            <td><?= $ph["pctChange"] !== null ? e($ph["pctChange"] . "%") : "-" ?></td>
+            <td><?= $ph["employeeName"] ? e($ph["employeeName"]) : "-" ?></td>
+        </tr>
+    <?php endforeach; ?>
+    </table>
     
 <?php else: ?>
     <form method="post">
