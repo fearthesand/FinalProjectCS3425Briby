@@ -32,7 +32,6 @@ function authenicatedCust($user, $passwd) {
         die();
     }
 }
-<<<<<<< Updated upstream
 
 function getCategories(): array {
     return getDB()->query("SELECT * FROM Category ORDER BY categoryName")->fetchAll();
@@ -47,17 +46,18 @@ function getAllProducts(): array {
     ")->fetchALL();
 }
 
-
-
-function authenicateEmployee(string $username, string $password): ?array (
-=======
 function authenicatedEmployee(string $username, string $password): array {
->>>>>>> Stashed changes
     $pdo = getDB();
-    $stmt = $pdo->prepare("SELECT * FROM Employee WHERE username = ? AND password_hash = ?");
-    $stmt->execute([username, hash('sha256', $password)]);
+    $stmt = $pdo->prepare("SELECT employeeID FROM Employee WHERE username = ? AND password_hash = ?");
+    $stmt->execute([$username, hash('sha256', $password)]);
     $emp = $stmt->fetch();
-    return $emp?: null;
+    
+    if ($emp) {
+        $_SESSION['role'] = 'employee';
+        $_SESSION['user_id'] = (int)$emp['employeeID'];
+        return 1;
+    }
+    return 0;
 }
 
 function resetEmployeePassword(int $employeeId, string $newPassword): bool {
