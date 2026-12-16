@@ -1,20 +1,21 @@
 <?php
 require_once 'db.php';
 require_once 'common.php';
-if (isset($_POST["Login"])) {
-        $_SESSION["Employee"]="Employee";
-        header("LOCATION:login.php");
-    }
-
+  if (isset($_POST["Login"])) {
+    $_SESSION["Employee"]="Employee";
+    header("LOCATION:login.php");
+  }
 ?>
 
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Employee Dashboard</title>
+  <h1>Employee Dashboard</h1>
 <head>
 <body>
-<input type="submit" name="Login" value="Login">
+  <form method="post">
+  <input type="submit" name="Login" value="Login">
+  </form>
 </body>
 </html>
 
