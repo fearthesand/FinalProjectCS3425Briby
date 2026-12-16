@@ -20,6 +20,9 @@
         echo '<p> Welcome '. $name[0][0]. " ". $name[0][1].'</p>';
         $dbh = null;
     }
+    if (isset($_POST["logout"])) {
+        session_destroy();
+    }
 ?>
 
 <!DOCTYPE html>
@@ -48,3 +51,14 @@
     </form>
 </body>
 </html>
+
+<?php
+    if (isset($_SESSION["username"]) ) {
+        ?>
+        <form method="post" >
+        <p align="right">
+        <input type="submit" value="logout" name="logout">
+        </p>
+        <?php
+    }
+?>
