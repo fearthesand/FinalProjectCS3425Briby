@@ -14,7 +14,7 @@ if (isset($_POST["Login"])) {
   <title>Employee Dashboard</title>
 <head>
 <body>
-
+<input type="submit" name="Login" value="Login">
 </body>
 </html>
 
