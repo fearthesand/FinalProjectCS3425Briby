@@ -117,6 +117,42 @@
         echo "<br><br>";
     }
 
+     if (isset($_POST["Cart"]) && isset($_SESSION["username"])) {
+        $customerId = getCustomerIdByUsername($_SESSION["username"]);
+        $cartItems = getCartItems($customerId);
+        ?>
+        <h1>Your Shopping Cart</h1>
+        <?php if (empty($cartItems)): ?>
+            <p>Your cart is empty.</p>
+        <?php else: ?>
+            <table border="1">
+                <tr>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Subtotal</th>
+                </tr>
+                <?php $total = 0; ?>
+                <?php foreach ($cartItems as $item): ?>
+                    <?php $total += (float)$item["subtotal"]; ?>
+                    <tr>
+                        <td><?= e($item["name"]) ?><?= $item["inDiscontinued"] ? " (Discontinued)" : "" ?></td>
+                        <td>$<?= number_format((float)$item["price"], 2) ?></td>
+                        <td><?= (int)$item["quantity"] ?></td>
+                        <td>$<?= number_format((float)$item["subtotal"], 2) ?></td>
+                    </tr>
+                <?php endforeach; ?>
+            </table>
+            <h3>Total: $<?= number_format($total, 2) ?></h3>
+        <?php endif; ?>
+        <br>
+        <form method="post">
+            <input type="submit" name="Back to Main Page" value="Back to Main Page">
+        </form>
+        <?php
+        exit;
+    }
+
     if (!isset($_SESSION["username"])) {
         ?>
         <form method="post">
