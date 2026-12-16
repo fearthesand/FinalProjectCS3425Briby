@@ -74,6 +74,14 @@
         echo '<p> Welcome '. $name[0][0]. " ". $name[0][1].'</p>';
         $dbh = null;
     }
+
+    $cartMessage = "";
+    if (isset($_POST["add_to_cart_]) && isset($_SESSION["username"])) {
+        $customerId = getCustomerIdByUsername($_SESSION["username"]);
+        addToCart($customerId, (int)$_POST{"product_id"], (int)$_POST["quantity"]);
+        $cartMessage = "Added to cart!";
+    }
+        
 ?>
 
 <!DOCTYPE html>
@@ -106,17 +114,47 @@
     <input type="submit" name="Go" value="Go">
     </form> <br>
 
-    <?php
-    if (isset($_POST["Go"])) {
-        $items = displayItems($_POST["category"]);
-        echo "<pre> NAME \t\t DESCRIPTION \t\t PRICE\n"; 
-        foreach ($items as $item) {
-            echo $item[0] . "\t\t" . $item[2] ."\t\t$" . $item[1];
-            echo "<br>";
-        }
-        echo "<br><br>";
-    }
+    
+    <?php if ($cartMessage): ?>
+        <p><strong><?= e($cartMessage) ?></strong></p>
+    <?php endif; ?>
 
+    <?php if (isset($_POST["Go"]) || isset($_POST["add_to_cart"])): ?>
+        <?php
+        $selectedCategory = $_POST["category"];
+        $items = displayItems($selectedCategory);
+        ?>
+        <table border="1">
+            <tr>
+                <th>NAME</th>
+                <th>DESCRIPTION</th>
+                <th>PRICE</th>
+                <?php if (isset($_SESSION["username"])): ?>
+                    <th>ADD TO CART</th>
+                <?php endif; ?>
+            </tr>
+            <?php foreach ($items as $item): ?>
+            <tr>
+                <td><?= e($item[0]) ?></td>
+                <td><?= e($item[2]) ?></td>
+                <td>$<?= number_format((float)$item[1], 2) ?></td>
+                <?php if (isset($_SESSION["username"])): ?>
+                <td>
+                    <form method="post">
+                        <input type="hidden" name="category" value="<?= e($selectedCategory) ?>">
+                        <input type="hidden" name="product_id" value="<?= (int)$item[3] ?>">
+                        <input type="number" name="quantity" value="1" min="1" required>
+                        <input type="submit" name="add_to_cart" value="Add to Cart">
+                    </form>
+                </td>
+                <?php endif; ?>
+            </tr>
+            <?php endforeach; ?>
+        </table>
+        <br>
+    <?php endif; ?>
+        
+    <?php
      if (isset($_POST["Cart"]) || isset($_POST["remove_cart"])) || isset($_POST["update_cart"])) && isset($_SESSION["username"])) {
         $customerId = getCustomerIdByUsername($_SESSION["username"]);
 
