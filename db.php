@@ -1,21 +1,16 @@
 <?php
-function getDB(): PDO {
-    static $pdo = null;
-    if ($pdo === null) {
-        $config = parse_ini_file("/local/my_web_files/asaarela/db.ini");
-        //$dsn = "mysql:hot=($config['host']};dbname={$config['dbname']);charset=utf8mb4;
-        $pdo = new PDO($dsn, $config['username'], $config['password'], [
-            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-        ]);
-    }
-    return $pdo;
-}
-
 function connectDB() {
     $config = parse_ini_file("/local/my_web_files/asaarela/db.ini");
     $dbh = new PDO($config['dsn'], $config['username'], $config['password']);
     $dbh->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    return $dbh;
+}
+
+function getDB(): PDO {
+    static $dbh = null;
+    if ($dbh === null) {
+        $dbh = connectDB();
+    )
     return $dbh;
 }
 
