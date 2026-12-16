@@ -6,13 +6,6 @@ if (isset($_POST["Login"])) {
   header("LOCATION:login.php");
 }
 
-$error = "";
-$showReset = !empty($_SESSION["firstLogin"]);
-
-if (isset($_POST["logout"])) {
-        session_destroy();
-    }
-
 ?>
 
 <!DOCTYPE html>
@@ -37,4 +30,3 @@ if (isset($_POST["logout"])) {
 
 </body>
 </html>
-
