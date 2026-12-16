@@ -91,7 +91,7 @@ function getStockHistory($productId) {
     $stmt = connectDB()->prepare("
         SELECT ph.historyID, ph.action, ph.timestamp, ph.oldStock, ph.newStock, e.username AS employeeName, c.username AS customerName, ph.orderID
         FROM ProductHistory ph
-        LEFT JOIN Employee e ON ph.employeeID = e.employeeIS
+        LEFT JOIN Employee e ON ph.employeeID = e.employeeID
         LEFT JOIN Customer c ON ph.customerID = c.customerID
         WHERE ph.productID = ? AND (ph.oldSTOCK IS NOT NULL OR ph.newStock IS NOT NULL)
         ORDER BY ph.timestamp DESC, ph.historyID DESC
