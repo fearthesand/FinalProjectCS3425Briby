@@ -78,7 +78,7 @@
     $cartMessage = "";
     if (isset($_POST["add_to_cart"]) && isset($_SESSION["username"])) {
         $customerId = getCustomerIdByUsername($_SESSION["username"]);
-        addToCart($customerId, (int)$_POST{"product_id"], (int)$_POST["quantity"]);
+        addToCart($customerId, (int)$_POST["product_id"], (int)$_POST["quantity"]);
         $cartMessage = "Added to cart!";
     }
         
@@ -155,13 +155,13 @@
     <?php endif; ?>
         
     <?php
-     if (isset($_POST["Cart"]) || isset($_POST["remove_cart"])) || isset($_POST["update_cart"])) && isset($_SESSION["username"])) {
+     if (isset($_POST["Cart"]) || isset($_POST["remove_cart"]) || isset($_POST["update_cart"]) && isset($_SESSION["username"])) {
         $customerId = getCustomerIdByUsername($_SESSION["username"]);
 
         if (isset($_POST["remove_cart"])) {
             removeFromCart($customerId, (int)$_POST["product_id"]);
         } elseif (isset($_POST["update_cart"])) {
-            updateCartQuantity($customerId, (int)$_POST["product_id"}, (int)$_POST["quantity"]);
+            updateCartQuantity($customerId, (int)$_POST["product_id"], (int)$_POST["quantity"]);
         }
         
         $cartItems = getCartItems($customerId);
