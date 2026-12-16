@@ -56,9 +56,4 @@ function authenicatedEmployee($user, $passwd) {
         die();
     }
 
-function resetEmployeePassword($employeeId, $newPassword) {
-    $stmt = getDB()->prepare("UPDATE Employee SET password_hash = ?, firstLogin = FALSE WHERE employeeID = ?");
-    return $stmt->execute([hash('sha256', $newPassword, $employeeId)]);
-}
-
 ?>
