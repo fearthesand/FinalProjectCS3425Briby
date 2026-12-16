@@ -117,11 +117,13 @@
         echo "<br><br>";
     }
 
-     if (isset($_POST["Cart"]) && isset($_SESSION["username"])) {
+     if (isset($_POST["Cart"]) || isset($_POST["remove_cart"])) || isset($_POST["update_cart"])) && isset($_SESSION["username"])) {
         $customerId = getCustomerIdByUsername($_SESSION["username"]);
 
         if (isset($_POST["remove_cart"])) {
             removeFromCart($customerId, (int)$_POST["product_id"]);
+        } elseif (isset($_POST["update_cart"])) {
+            updateCartQuantity($customerId, (int)$_POST["product_id"}, (int)$_POST["quantity"]);
         }
         
         $cartItems = getCartItems($customerId);
@@ -136,6 +138,7 @@
                     <th>Price</th>
                     <th>Quantity</th>
                     <th>Subtotal</th>
+                    <th>Remove</th>
                 </tr>
                 <?php $total = 0; ?>
                 <?php foreach ($cartItems as $item): ?>
@@ -143,8 +146,20 @@
                     <tr>
                         <td><?= e($item["name"]) ?><?= $item["inDiscontinued"] ? " (Discontinued)" : "" ?></td>
                         <td>$<?= number_format((float)$item["price"], 2) ?></td>
-                        <td><?= (int)$item["quantity"] ?></td>
+                        <td>
+                            <form method="post">
+                                <input type="hidden" name="product_id" value="<?= (int)$item["productID"] ?>">
+                                <input type="number" name="quantity" value="<?= (int)$item["quantity"] ?>" min="0" required>
+                                <input type="submit" name="update_cart" value="Update">
+                            </form>
+                        </td>
                         <td>$<?= number_format((float)$item["subtotal"], 2) ?></td>
+                        <td>
+                            <form method="post">
+                                <input type="hidden" name="product_id" value="<?= (int)$item["productID"] ?>">
+                                <input type="submit" name="remove_cart" value="Remove">
+                            </form>
+                        </td>
                     </tr>
                 <?php endforeach; ?>
             </table>
