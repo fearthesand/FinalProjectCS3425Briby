@@ -48,19 +48,6 @@ if (isset($_POST["logout"])) {
     </form>
 <?php endif; ?>
 
-  <form method="post">
-  <input type="submit" name="Login" value="Login">
-  </form>
 </body>
 </html>
 
-<?php
-    if (isset($_SESSION["username"])) {
-        ?>
-        <form method="post" >
-        <p align="right">
-        <input type="submit" value="logout" name="logout">
-        </p>
-        <?php
-    }
-?>
