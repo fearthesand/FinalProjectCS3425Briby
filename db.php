@@ -87,4 +87,34 @@ function changeProductPrice($productId, $newPrice, $employeeId) {
     }
 }
 
+function getStockHistory($productId) {
+    $stmt = connectDB->prepare("
+        SELECT ph.historyID, ph.action, ph.timestamp, ph.oldStock, ph.newStock, e.username AS employeeName, c.username AS customerName, ph.orderID
+        FROM ProductHistory ph
+        LEFT JOIN Employee e ON ph.employeeID = e.employeeIS
+        LEFT JOIN Customer c ON ph.customerID = c.customerID
+        WHERE ph.productID = ? AND (ph.oldSTOCK IS NOT NULL OR ph.newStock IS NOT NULL)
+        ORDER BY ph.timestamp DESC, ph.historyID DESC
+    ");
+    $stmt->execute([$productId]);
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+
+function getPriceHistory($productId) {
+    $stmt = connectDB()->prepare("
+        SELECT ph.historyID, ph.action, ph.timestamp, ph.oldPrice, ph.newPrice,
+            CASE
+                WHEN ph.oldPrice IS NOT NULL AND ph.oldPrice > 0 AND ph.newPrice IS NOT NULL
+                THEN ROUND((ph.newPrice - ph.oldPrice) / ph.oldPrice) * 100, 2)
+                ELSE NULL
+            END AS pctChange,
+            e.username AS employeeName
+        FROM ProductHistory ph
+        LEFT JOIN Employee e ON ph.employeeID = e.employeeID
+        WHERE ph.productID = ? AND (ph.oldPrice IS NOT NULL OR ph.newPrice IS NOT NULL)
+        ORDER BY ph.timestamp DESC, ph.historyID DESC
+    ");
+    $stmt->execute([$productId]);
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
 ?>
