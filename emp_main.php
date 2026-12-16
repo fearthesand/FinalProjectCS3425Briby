@@ -2,7 +2,7 @@
 require_once 'db.php';
 require_once 'common.php';
 if (isset($_POST["Login"])) {
-        $_SESSION["Customer"]="Customer";
+        $_SESSION["Employee"]="Employee";
         header("LOCATION:login.php");
     }
 
