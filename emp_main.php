@@ -7,7 +7,7 @@ if (isset($_POST["Login"])) {
 }
 
 $error = "";
-$showReset = !empty($_SESSION["firstLogin']);
+$showReset = !empty($_SESSION["firstLogin"]);
 
 if (isset($_POST['reset_password']) && isset($_SESSION["employeeID"])) {
   $newPass = $_POST["new_password"] ?? "";
