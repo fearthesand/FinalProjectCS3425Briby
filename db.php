@@ -54,15 +54,15 @@ function authenicatedEmployee($user, $passwd) {
 }
 
 function getEmployeeIdByUsername($username) {
-    $stmt = connectDB()->prepare("SELECT employeeID FROM Employee WHERE username = ?";
+    $stmt = connectDB()->prepare("SELECT employeeID FROM Employee WHERE username = ?");
     stmt->execute([$username]);
-    $id = $stmt->fetchColumn()
+    $id = $stmt->fetchColumn();
     return $id ? (int)$id : 0;
 }
 
 function restockProduct($productId, $newStock, $employeeId) {
     $pdo = connectDB();
-    $stmt = $pdo=>prepare("SELECT stockQuantity FROM Product WHERE productID = ?");
+    $stmt = $pdo->prepare("SELECT stockQuantity FROM Product WHERE productID = ?");
     $stmt->execute([$productId]);
     $oldStock = $stmt->fetchColumn();
 
