@@ -10,7 +10,7 @@ function getDB(): PDO {
     static $dbh = null;
     if ($dbh === null) {
         $dbh = connectDB();
-    )
+    }
     return $dbh;
 }
 
