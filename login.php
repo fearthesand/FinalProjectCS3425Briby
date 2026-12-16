@@ -1,7 +1,6 @@
  <?php
 require "db.php";
-require_once "common.php";
-
+session_start();
 if ( isset($_POST["login"]) ) {
     if (isset($_SESSION["Customer"])) {
         if (authenicatedCust($_POST["username"], $_POST["pwd"]) == 1) {
@@ -16,15 +15,17 @@ if ( isset($_POST["login"]) ) {
             echo "incorrect username and password</p>";
         }
     }    
-    if (isset($_SESSION["Employee"]) || isset($_SESSION["Emp"])) {
-        $emp = authenicatedEmployee($_POST["username"], $_POST["pwd"]);
-        if (authenicatedCust($_POST["username"], $_POST["pwd"]) == 1) {
+    if (isset($_SESSION["Emp"])) {
+        if (authenicatedEmployee($_POST["username"], $_POST["pwd"]) == 1) {
             $_SESSION["username"]=$_POST["username"];
-            unset($_SESSION["Employee"]);
             header("LOCATION:emp_main.php");
             return;
         }   
-    }
+        else {
+            echo "<p style='color:red'>";
+            echo "incorrect username and password</p>";
+        }
+    }      
 }
 if ( isset($_POST["logout"])) {
     session_destroy();
