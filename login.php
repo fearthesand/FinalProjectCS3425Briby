@@ -35,21 +35,12 @@ if ( isset($_POST["login"]) ) {
     }    
     if (isset($_SESSION["Employee"]) || isset($_SESSION["Emp"])) {
         $emp = authenicatedEmployee($_POST["username"], $_POST["pwd"]);
-        if ($emp) {
-            $_SESSION["Employee"] = "Employee";
-            $_SESSION["employeeID"] = (int)$emp["employeeID"];
-            $_SESSION["username"] = $emp["username"];
-            $_SESSION["firstLogin"] = (bool)$emp["firstLogin"];
-
-            if ($_SESSION["firstLogin"]) {
-                $showReset = true;
-            } else {
-                header("LOCATION: emp_main.php");
-                exit;
-            }
-        } else {
-            $error = "Incorrect username and password";
-        }
+        if (authenicatedCust($_POST["username"], $_POST["pwd"]) == 1) {
+            $_SESSION["username"]=$_POST["username"];
+            unset($_SESSION["Employee"]);
+            header("LOCATION:emp_main.php");
+            return;
+        }   
     }
 }
 if ( isset($_POST["logout"])) {
