@@ -164,12 +164,12 @@
         } elseif (isset($_POST["update_cart"])) {
             updateCartQuantity($customerId, (int)$_POST["product_id"], (int)$_POST["quantity"]);
         } elseif (isset($_POST["checkout"])) {
-            $res = checkoutCart($customerId]);
+            $res = checkoutCart($customerId);
             if ($res["success"]) {
                 $checkoutMsg = "Checkout successful! Your order number is #" . $res["order_id"] . ".";
             } else {
                 $pName = $res["product"]["name"] ?? "Item";
-                $avail = (int)$res["product"]["stockQuantity"] ?? 0);
+                $avail = (int)$res["product"]["stockQuantity"] ?? 0;
                 $disc = !empty($res["product"]["inDiscontinued"]);
                 $reason = $disc ? "has been discontinued" : "only has {$avail} available in stock";
                 $checkoutMsg = "Checkout aborted: '{$pName}' {$reason}. Please update the quantity or remove this item from your cart.";
