@@ -121,7 +121,7 @@
         $customerId = getCustomerIdByUsername($_SESSION["username"]);
 
         if (isset($_POST["remove_cart"])) {
-            removeFromCart($customerId, (int)$_POST["product_id]);
+            removeFromCart($customerId, (int)$_POST["product_id"]);
         }
         
         $cartItems = getCartItems($customerId);
