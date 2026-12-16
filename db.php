@@ -60,4 +60,17 @@ function getEmployeeIdByUsername($username) {
     return $id ? (int)$id : 0;
 }
 
+function restockProduct($productId, $newStock, $employeeId) {
+    $pdo = connectDB();
+    $stmt = $pdo=>prepare("SELECT stockQuantity FROM Product WHERE productID = ?");
+    $stmt->execute([$productId]);
+    $oldStock = $stmt->fetchColumn();
+
+    if ($oldStock !== false) {
+        $call = $pdo->prepare("CALL log_product_update(?, 'UPDATE', NULL, NULL, ?, ?, ?, NULL, NULL)");
+        $call->execute([$productId, $oldStock, $newStock, $employeeId]);
+    }
+}
+
+
 ?>
