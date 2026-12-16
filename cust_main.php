@@ -26,6 +26,45 @@
         <?php
         exit;
     }
+    if (isset($_POST["logout"])) {
+        session_destroy();
+    }
+    if (isset($_POST["Change_Password"]) or isset($_POST["Retry"])) {
+        
+        ?>
+        <form method="post">
+        <p>Old Password:<input type="text" name="Old_Password"> <br> </p>
+        <p>New Password:<input type="text" name="New_Password"> <br> </p>
+        <input type="submit" name="Reset" value="Reset"> <br>
+        </form> 
+        <form method="post">
+        <input type="submit" name="Back to Main Page" value="Back to Main Page">
+        </form>
+        <?php
+        exit;
+    }
+    if (isset($_POST["Old_Password"])) {
+        if (authenicatedCust($_SESSION["username"], $_POST["Old_Password"]) == 1) {
+            updatePasswordCust($_SESSION["username"], $_POST["New_Password"]);
+            echo "Password Reset Sucessfullly!";
+            ?>
+            <form method="post">
+            <input type="submit" name="Back to Main Page" value="Back to Main Page">
+            </form>
+            <?php
+            exit;
+        }
+        else {
+            echo "Incorrect Password :(<br><br>";
+            ?>
+            <form method="post">
+            <input type="submit" name="Back to Main Page" value="Back to Main Page">
+            <input type="submit" name="Retry" value="Retry">
+            </form>
+            <?php
+            exit;
+        }
+    }
     if (isset($_SESSION["username"]) ) {
         $dbh = connectDB();
         $statement = $dbh->prepare("SELECT firstName, lastName FROM Customer WHERE username = :username");
@@ -35,10 +74,6 @@
         echo '<p> Welcome '. $name[0][0]. " ". $name[0][1].'</p>';
         $dbh = null;
     }
-    if (isset($_POST["logout"])) {
-        session_destroy();
-    }
-    //if (isset($_POST("Change Password"))) {
 ?>
 
 <!DOCTYPE html>
@@ -54,7 +89,7 @@
         ?>
         <input type="submit" name="Cart" value="Cart">
         <input type="submit" name="Orders" value="Orders">
-        <input type="submit" name="Change Password" value="Change Password">
+        <input type="submit" name="Change_Password" value="Change_Password">
         <?php
     }
     ?>  
