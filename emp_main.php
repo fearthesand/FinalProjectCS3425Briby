@@ -76,6 +76,30 @@ $products = $isLoggedIn ? getAllProducts() : [];
         </tr>
         <?php endforeach; ?>
     </table>
+
+    <h2>Change Product Price</h2>
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Product</th>
+            <th>Current Price</th>
+            <th>New Price</th>
+        </tr>
+        <?php foreach ($products as $p): ?>
+        <tr>
+            <td><?= (int)$p["productID"] ?></td>
+            <td><?= e($p["name"]) ?></td>
+            <td><?= number_format((float)$p["price"], 2) ?></td>
+            <td>
+                <form method="post">
+                    <input type="hidden" name="product_id" value="<?= (int)$p["productID"] ?>">
+                    <input type="number" step="0.01" name="new_price" value="<?= number_format((float)$p["price"], 2, '.', '') ?>" min="0" required>
+                    <input type="submit" name="change_price" value="Update Price">
+                </form>
+            </td>
+        </tr>
+        <?php endforeach; ?>
+    </table>
     
 <?php else: ?>
     <form method="post">
