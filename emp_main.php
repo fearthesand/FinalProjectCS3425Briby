@@ -21,6 +21,16 @@ if (isset($_POST["logout"])) {
 
 $employeeId = isset($_SESSION["username"]) ? getEmployeeIdByUsername($_SESSION["username"]) : 0;
 $isLoggedIn = ($employeeId > 0);
+$msg = "";
+
+if ($isLoggedIn && $_SERVER["REQUEST_METHOD"] === "POST") {
+    if (isset($_POST["restock"])) {
+        restockProduct((int)$_POST["product_id"], (int)$_POST["new_stock"], $employeeId);
+        $msg = "Stock updated.";
+    }
+
+}
+
 ?>
 
 <!DOCTYPE html>
@@ -37,6 +47,32 @@ $isLoggedIn = ($employeeId > 0);
             <input type="submit" value="logout" name="logout">
         </p>
     </form>
+
+    <?php if ($msg): ?><p><strong><?= e($msg) ?></strong></p><?php endif; ?>
+
+    <h2>Restock Product</h2>
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Product</th>
+            <th>Current Stock</th>
+            <th>New Stock Quantity</th>
+        </tr>
+        <php? foreach ($products as $p): ?>
+        <tr>
+            <td>?= (int)$p["productID"] ?></td>
+            <td>?= e($p["name"]) ?></td>
+            <td>?= (int)$p["stockQuantity"] ?></td>
+            <td>
+                <form method="post">
+                    <input type="hidden" name="product_id" value="<?= (int)$p["productID"] ?>">
+                    <input type="number" name="new_stock" value="<?= (int)$p["stockQuantity"] ?>" min="0" required>
+                    <input type="submit" name="restock" value="Update Stock">
+                </form>
+            </td>
+        </tr>
+        <?php endforeach; ?>
+    </table>
     
 <?php else: ?>
     <form method="post">
