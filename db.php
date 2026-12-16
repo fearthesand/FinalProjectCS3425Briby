@@ -80,7 +80,7 @@ function checkoutCart($customerId) {
     $pdo = connectDB();
     $stmt = $pdo->prepare("CALL checkout(?, @out_order_id, @out_oos_product)");
     $stmt->execute([$customerId]);
-    $stmt->closerCursor();
+    $stmt->closeCursor();
 
     $res = $pdo->query("SELECT @out_order_id AS order_id, @out_oos_product AS oos_product")->fetch(PDO::FETCH_ASSOC);
 
