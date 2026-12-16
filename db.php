@@ -33,19 +33,28 @@ function authenicatedCust($user, $passwd) {
     }
 }
 
-function authenicatedEmployee(string $username, string $password): int {
-    $pdo = getDB();
-    $stmt = $pdo->prepare("SELECT employeeID FROM Employee WHERE username = ? AND password_hash = ?");
-    $stmt->execute([$username, hash('sha256', $password)]);
-    $emp = $stmt->fetch();
-    
-    if ($emp) {
-        $_SESSION['role'] = 'employee';
-        $_SESSION['user_id'] = (int)$emp['employeeID'];
-        return 1;
+function authenicatedEmployee($user, $passwd) {
+    try {
+        $dbh = connectDB();
+        $hashed = hash('sha256', $passwd);
+        $statement = $dbh->prepare("SELECT employeeID FROM Employee " .
+                    "WHERE username = :username AND password_hash = :password");
+        $statement->bindParam(":username", $user);
+        $statement->bindParam(":password", $hashed);
+        $statement->execute();
+        $row = $statement->fetch();
+        $dbh = null;
+
+        if ($row) {
+            $_SESSION["employeeID"] = (int)$row[0];
+            return 1;
+        }
+        return 0;
     }
-    return 0;
-}
+    catch (PDOException $e) {
+        print "Error!" . $e->getMessage() . "<br/>";
+        die();
+    }
 
 function resetEmployeePassword($employeeId, $newPassword) {
     $stmt = getDB()->prepare("UPDATE Employee SET password_hash = ?, firstLogin = FALSE WHERE employeeID = ?");
