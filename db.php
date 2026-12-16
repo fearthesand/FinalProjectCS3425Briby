@@ -55,5 +55,5 @@ function authenicatedEmployee($user, $passwd) {
         print "Error!" . $e->getMessage() . "<br/>";
         die();
     }
-
+}
 ?>
