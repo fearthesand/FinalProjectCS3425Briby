@@ -22,6 +22,9 @@ if (isset($_POST['reset_password']) && isset($_SESSION["employeeID"])) {
     exit;
   }
 }
+if (isset($_POST["logout"])) {
+        session_destroy();
+    }
 
 ?>
 
