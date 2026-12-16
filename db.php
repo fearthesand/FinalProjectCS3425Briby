@@ -44,12 +44,8 @@ function authenicatedEmployee($user, $passwd) {
         $statement->execute();
         $row = $statement->fetch();
         $dbh = null;
+        return $row[0];
 
-        if ($row) {
-            $_SESSION["employeeID"] = (int)$row[0];
-            return 1;
-        }
-        return 0;
     }
     catch (PDOException $e) {
         print "Error!" . $e->getMessage() . "<br/>";
