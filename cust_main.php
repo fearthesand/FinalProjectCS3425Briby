@@ -119,6 +119,11 @@
 
      if (isset($_POST["Cart"]) && isset($_SESSION["username"])) {
         $customerId = getCustomerIdByUsername($_SESSION["username"]);
+
+        if (isset($_POST["remove_cart"])) {
+            removeFromCart($customerId, (int)$_POST["product_id]);
+        }
+        
         $cartItems = getCartItems($customerId);
         ?>
         <h1>Your Shopping Cart</h1>
