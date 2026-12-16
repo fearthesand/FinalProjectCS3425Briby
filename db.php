@@ -75,7 +75,30 @@ function addToCart($customerId, $productId, $qty) {
     ");
     $stmt->execute([$productId, $customerId, $qty]);
 }
-    
+
+function checkoutCart($customerId) {
+    $pdo = connectDB();
+    $stmt = $pdo->prepare("CALL checkout(?, @out_order_id, @out_oos_product)");
+    $stmt->execute([$customerId]);
+    $stmt->closerCursor();
+
+    $res = $pdo->query("SELECT @out_order_id AS order_id, @out_oos_product AS oos_product")->fetch(PDO::FETCH_ASSOC);
+
+    if (!empty($res["oos_product"])) {
+        $pStmt = $pdo->prepare("SELECT name, stockQuantity, inDiscontinued FROM Product WHERE productID = ?");
+        $pStmt->execute([$res["oos_product"]]);
+        $prod = $pStmt->fetch(PDO::FETCH_ASSOC);
+        return [
+            "success" => false,
+            "product" => $prod
+        ];
+    }
+
+    return [
+        "success" => true,
+        "order_id" => $res["order_id"]
+        ];
+}
 
 function authenicatedEmployee($user, $passwd) {
     try {
