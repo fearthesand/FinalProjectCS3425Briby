@@ -62,40 +62,6 @@ $priceHistory = $selectedHistoryProd ? getPriceHistory($selectedHistoryProd) : [
   <title>Employee Dashboard</title>
 <head>
 <body>
-<h2>Inventory and Price Management</h2>
-<table border="1">
-  <thead>
-    <tr>
-      <th>ID</th>
-      <th>Name</th>
-      <th>Category</th>
-      <th>Status</th>
-      <th>Current Stock</th>
-      <th>Restock (New Quantity)</th>
-      <th>Current Price</th>
-      <th>Change Price ($)</th>
-    </tr>
-  </thead>
-  <tbody>
-    <?php foreach ($products as $p): ?>
-    <tr>
-      <td><?= (int)$p['productID'] ?></td>
-      <td><?= e($p['name']) ?></td>
-      <td><?= e($p['categoryName']) ?></td>
-      <td><?= $p['inDiscontinued'] ? 'Discontinued' : 'Active' ?></td>
-      <td><?= (int)$p['productID'] ?></td>
-      <td><?= (int)$p['stockQuantity'] ?></td>
-      <td>
-        <form method="POST">
-          <input type="hidden" name="action" value="restock">
-          <input type="hidden" name="product_id" value="<?= (int)$p['productID'] ?>">
-          <input type="number" step="0.01" name="new_price" value="<?= number_format((float)$p['price'], 2, '.', '') ?>" min="0" required>
-          <button type="submit">Save Price</button>
-        </form>
-      </td>
-    </tr>
-    <?php endforeach; ?>
-  </tbody>
-</table>
+
 </body>
 </html>
