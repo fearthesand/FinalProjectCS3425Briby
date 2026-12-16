@@ -33,6 +33,31 @@ function authenicatedCust($user, $passwd) {
     }
 }
 
+function getCustomerIdByUsername($username) {
+    $stmt = connectDB()->prepare("SELECT customerID FROM Customer WHERE username = ?");
+    $stmt->execute([$username]);
+    $id = $stmt->fetchColumn();
+    return $id ? (int)$id : 0;
+}
+
+function getCartItems($customerId) {
+    $stmt = connectDB()->prepare("
+        SELECT c.productID, c.quantity, p.name, p.price, p.stockQuantity, p.inDiscontinued, (c.quantity * p.price) AS subtotal
+        FROM has_in_cart c
+        JOIN Product p ON c.productID = p.productID
+        WHERE c.customerID = ?
+        ORDER BY p.productID
+    ");
+    $stmt->execute([$customerId]);
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+
+function removeFromCart($customerId, $productId) {
+    $stmt = connectDB()->prepare("DELETE FROM has_in_cart WHERE customerID = ? AND productID = ?");
+    $stmt->execute([$customerId, $productId]);
+}
+    
+
 function authenicatedEmployee($user, $passwd) {
     try {
         $dbh = connectDB();
