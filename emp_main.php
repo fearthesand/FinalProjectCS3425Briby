@@ -133,7 +133,7 @@ $priceHistory = ($isLoggedIn && $selectedProd) ? getPriceHistory($selectedProd) 
         <tr>
             <td><?= e($sh["timestamp"]) ?></td>
             <td><?= e($sh["action"]) ?></td>
-            <td><?= $sh["oldstock"] !== null ? (int)$sh["oldStock"] : "-" ?></td>
+            <td><?= $sh["oldStock"] !== null ? (int)$sh["oldStock"] : "-" ?></td>
             <td><?= $sh["newStock"] !== null ? (int)$sh["newStock"] : "-" ?></td>
             <td><?= $sh["employeeName"] ? "Employee: " . e($sh["employeeName"]) : ($sh["customerName"] ? "Customer: " . e($sh["customerName"]) : "-") ?></td>
             <td><?= $sh["orderID"] ? (int)$sh["orderID"] : "-" ?></td>
