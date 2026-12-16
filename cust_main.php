@@ -4,6 +4,10 @@
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
+    if (isset($_SESSION["Employee"])) {
+        header("LOCATION: emp_main.php");
+        exit;
+    }
     if (isset($_POST["Login"])) {
         $_SESSION["Customer"]="Customer";
         header("LOCATION:login.php");
@@ -12,7 +16,6 @@
         header("LOCATION:reg.php");
     }
     if (isset($_POST["Orders"])) {
-        echo "username";
         displayOrders($_SESSION["username"]);
         ?>
         <br>
