@@ -3,32 +3,41 @@ function getDB(): PDO {
     static $pdo = null;
     if ($pdo === null) {
         $config = parse_ini_file(__DIR__ . '/db.ini');
-        $dsn = "mysql:hot=($config['host']};dbname={$config['dbname']);charset=utf8mb4';
+        //$dsn = "mysql:hot=($config['host']};dbname={$config['dbname']);charset=utf8mb4;
         $pdo = new PDO($dsn, $config['username'], $config['password'], [
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-        ]};
+        ]);
     }
     return $pdo;
 }
 
-function registerCustomer(string $username, string $password, string $firstName, string $lastName, string $email, string $address): bool {
-    $pdo = getDB();
-    $stmt = $pdo->prepare("SELECT COUNT(*) FROM Customer WHERE username = ?");
-    #stmt->execute([$username]);
-    if ($stmt->fetchColumn() > 0) {
-        return false;
-    }
-
-    $nextId = (int)$pdo->query("SELECT COALESCE(MAX(customerID), 0) + 1 FROM Customer")->fetchColumn();
-    $hash = hash('sha256', $password);
-
-    $insert = $pdo->prepare("
-        INSERT INTO Customer (customerID, username, password_hash, firstName, lastName, email, shippingAddress)
-        VALUES (?, ?, ?, ?, ?, ?, ?)
-    ");
-    return $insert->execute([$nextId, $username, $hash, $firstName, $lastName, $email, $address]);
+function connectDB() {
+    $config = parse_ini_file("/local/my_web_files/asaarela/db.ini");
+    $dbh = new PDO($config['dsn'], $config['username'], $config['password']);
+    $dbh->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    return $dbh;
 }
+
+function authenicatedCust($user, $passwd) {
+    try {
+        $dbh = connectDB();
+        $hashed = hash('sha256', $passwd); //Use PHP's hash function, same as sha2()
+        $statement = $dbh->prepare("SELECT count(*) FROM Customer ".
+                    "where username = :username and password_hash = :password");
+        $statement->bindParam(":username", $user);
+        $statement->bindParam(":password", $hashed);
+        $result = $statement->execute();
+        $row=$statement->fetch();
+        $dbh=null;
+        return $row[0];
+    }
+    catch (PDOException $e) {
+        print "Error!" . $e->getMessage() . "<br/>";
+        die();
+    }
+}
+<<<<<<< Updated upstream
 
 function getCategories(): array {
     return getDB()->query("SELECT * FROM Category ORDER BY categoryName")->fetchAll();
@@ -37,6 +46,9 @@ function getCategories(): array {
 
 
 function authenicateEmployee(string $username, string $password): ?array (
+=======
+function authenicatedEmployee(string $username, string $password): array {
+>>>>>>> Stashed changes
     $pdo = getDB();
     $stmt = $pdo->prepare("SELECT * FROM Employee WHERE username = ? AND password_hash = ?");
     $stmt->execute([username, hash('sha256', $password)]);
@@ -50,21 +62,21 @@ function resetEmployeePassword(int $employeeId, string $newPassword): bool {
     return $stmt->execute([hash('sha256', $newPassword), $employeeId]);
 }
 
-function restockProduct(int $productId, int $newStock, int #employeeId): void {
-    $pdo = getDB():
+function restockProduct(int $productId, int $newStock, int $employeeId): void {
+    $pdo = getDB();
     $stmt = $pdo->prepare("SELECT stockQuantity FROM Product WHERE productID = ?");
     $stmt->execute([$productId]);
     $oldStock = $stmt->fetchColumn();
 
     if ($oldStock != false) {
     $call = $pdo->prepare("CALL log_product_update(?, 'UPDATE' NULL, NULL, ?, ?, ? NULL, NULL)");
-    $call->execute([productId, $oldPrice, $newPrice, #employeeId]);
+    $call->execute([productId, $oldPrice, $newPrice, $employeeId]);
     }
 }
 
-function changeProductPrice(int $productId, float $newPrice, int #employeeId): void {
+function changeProductPrice(int $productId, float $newPrice, int $employeeId): void {
     $pdo = getDB();
-    $stmt = $pdo->prepare("SELECT price FROM Product WHERE productID = ?');
+    $stmt = $pdo->prepare("SELECT price FROM Product WHERE productID = ?");
     $stmt->execute([$productId]);
     $oldPrice = $stmt->fetchColumn();
 
@@ -113,9 +125,4 @@ function getPriceHistory(int $productId): array {
     $stmt->execute([$productId]);
     return $stmt->fetchAll();
 }
-
-
-
-
-
 ?>

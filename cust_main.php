@@ -1,4 +1,6 @@
 <?php
+    require "db.php";
+    session_start();
     if (isset($_POST["Go"])) {
         echo $_POST["category"];
         exit;
@@ -8,6 +10,15 @@
     }
     if (isset($_POST["Register"])) {
         header("LOCATION:reg.php");
+    }
+    if (isset($_SESSION["username"]) ) {
+        $dbh = connectDB();
+        $statement = $dbh->prepare("SELECT firstName, lastName FROM Customer WHERE username = :username");
+        $statement->bindValue(":username", $_SESSION["username"]);
+        $statement->execute();
+        $name = $statement->fetchAll();
+        echo '<p> Welcome '. $name[0][0]. " ". $name[0][1].'</p>';
+        $dbh = null;
     }
 ?>
 

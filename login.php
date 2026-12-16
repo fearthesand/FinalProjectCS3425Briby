@@ -2,9 +2,9 @@
 require "db.php";
 session_start();
 if ( isset($_POST["login"]) ) {
-    if (authenticate($_POST["username"], $_POST["pwd"]) ==1) {
+    if (authenicatedCust($_POST["username"], $_POST["pwd"]) == 1) {
         $_SESSION["username"]=$_POST["username"];
-        header("LOCATION:main.php");
+        header("LOCATION:cust_main.php");
         return;
     }
     else {
