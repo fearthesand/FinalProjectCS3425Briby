@@ -105,7 +105,7 @@ function getPriceHistory($productId) {
         SELECT ph.historyID, ph.action, ph.timestamp, ph.oldPrice, ph.newPrice,
             CASE
                 WHEN ph.oldPrice IS NOT NULL AND ph.oldPrice > 0 AND ph.newPrice IS NOT NULL
-                THEN ROUND((ph.newPrice - ph.oldPrice) / ph.oldPrice) * 100, 2)
+                THEN ROUND(((ph.newPrice - ph.oldPrice) / ph.oldPrice) * 100, 2)
                 ELSE NULL
             END AS pctChange,
             e.username AS employeeName
