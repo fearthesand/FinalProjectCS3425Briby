@@ -31,6 +31,9 @@ if ($isLoggedIn && $_SERVER["REQUEST_METHOD"] === "POST") {
 
 }
 
+$products = $isLoggedIn ? getAllProducts() : [];
+
+
 ?>
 
 <!DOCTYPE html>
