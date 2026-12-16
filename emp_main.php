@@ -19,6 +19,8 @@ if (isset($_POST["logout"])) {
     exit;
 }
 
+$employeeId = isset($_SESSION["username"]) ? getEmployeeIdByUsername($_SESSION["username"]) : 0;
+$isLoggedIn = ($employeeId > 0);
 ?>
 
 <!DOCTYPE html>
@@ -28,13 +30,14 @@ if (isset($_POST["logout"])) {
 <head>
 <body>
 
-<?php if (isset($_SESSION["username"])): ?>
+<?php if ($isLoggedIn): ?>
     <form method="post">
         <p align="right">
             Logged in as: <?= e($_SESSION["username"]) ?>
             <input type="submit" value="logout" name="logout">
         </p>
     </form>
+    
 <?php else: ?>
     <form method="post">
         <input type="submit" name="Login" value="Login">
