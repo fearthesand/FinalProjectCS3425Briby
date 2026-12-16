@@ -74,7 +74,7 @@ function restockProduct(int $productId, int $newStock, int $employeeId): void {
 
     if ($oldStock != false) {
     $call = $pdo->prepare("CALL log_product_update(?, 'UPDATE' NULL, NULL, ?, ?, ? NULL, NULL)");
-    $call->execute([productId, $oldPrice, $newPrice, $employeeId]);
+    $call->execute([$productId, $oldPrice, $newPrice, $employeeId]);
     }
 }
 
@@ -99,7 +99,7 @@ function insertNewProduct(string $name, string $desc, float $price, int $stock, 
     $call->execute([$nextProdId, $name, $desc, $price, $stock, $stock, $categoryId, $employeeId, $nextHistId]);
 }
 
-function getStockHistory(int $productID): array {
+function getStockHistory(int $productId): array {
     $stmt = getDB()->prepare("
         SELECT ph.historyID, ph.action, ph.timestamp, ph.oldStock, ph.newStock, e.username AS employeename, c.username AS customerName, ph.orderID
         FROM ProductHistory ph
