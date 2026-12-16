@@ -55,7 +55,7 @@ function authenicatedEmployee($user, $passwd) {
 
 function getEmployeeIdByUsername($username) {
     $stmt = connectDB()->prepare("SELECT employeeID FROM Employee WHERE username = ?");
-    stmt->execute([$username]);
+    $stmt->execute([$username]);
     $id = $stmt->fetchColumn();
     return $id ? (int)$id : 0;
 }
