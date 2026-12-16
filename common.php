@@ -49,15 +49,26 @@
         $statement->execute();
         $customerID = $statement->fetchAll();
 
-        $statement = $statement = $dbh->prepare("SELECT orderID, `timestamp`, orderStatus, totalAmount FROM `Order` AS o JOIN ProductHistory USING (orderID) where o.customerId = :customerID");
+        $statement = $statement = $dbh->prepare("SELECT DISTINCT orderID, `timestamp`, orderStatus, totalAmount FROM `Order` AS o JOIN ProductHistory USING (orderID) where o.customerId = :customerID");
         $statement->bindValue(":customerID", $customerID[0][0]);
         $statement->execute();
         $orders = $statement->fetchAll();
-        foreach ($orders as $order){
-            foreach ($order as $orde) {
-                echo $orde . "  ";
+        foreach ($orders as $order) {
+            echo "<pre>Order number: " . $order[0] . "<br>";
+            echo "\tTimestamp: " . $order[1] . "<br>";
+            echo "\tOrder Status: " . $order[2] . "<br>";
+            echo "\tTotal Amount: $" . $order[3] . "<br>";
+        
+            $statement = $statement = $dbh->prepare("SELECT * FROM order_items WHERE orderID = :orderID");
+            $statement->bindValue(":orderID", $orders[0][0]);
+            $statement->execute();
+            $items = $statement->fetchAll();
+            echo "\tProduct Information: <br>";
+            foreach ($items as $item) {
+                echo "\t\tProductID: ". $item[0] . "<br>";
+                echo "\t\tPrice: $". $item[2] . "<br>";
+                echo "\t\tAmount: ". $item[3] . "<br>";
             }
-            echo "<br>";   
-        }       
+        }    
     }
 ?>
