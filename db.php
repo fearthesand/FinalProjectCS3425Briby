@@ -43,6 +43,15 @@ function getCategories(): array {
     return getDB()->query("SELECT * FROM Category ORDER BY categoryName")->fetchAll();
 }
 
+function getAllProducts(): array {
+    return getDB()->query("
+        SELECT p.*, c.categoryName
+        FROM Product p
+        JOIN Category c ON p.categoryID = c.categoryID
+        ORDER BY p.productID
+    ")->fetchALL();
+}
+
 
 
 function authenicateEmployee(string $username, string $password): ?array (
