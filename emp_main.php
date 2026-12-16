@@ -39,6 +39,34 @@ $selectedProd = isset($_GET["history_product_id"]) ? (int)$_GET["history_product
 $stockHistory = ($isLoggedIn && $selectedProd) ? getStockHistory($selectedProd) : [];
 $priceHistory = ($isLoggedIn && $selectedProd) ? getPriceHistory($selectedProd) : [];
 
+if (isset($_POST["Reset"])) {
+  updatePasswordEmp($_SESSION["username"], $_POST["New_Password"]);
+  echo "Thank you your password was updated sucessfully";
+  ?>
+  <form method="post">
+  <input type="submit" name="Continue to Dashboard" value="Continue to Dashboard"> <br>
+  </form> 
+  <?php
+  exit;
+}
+
+if (isset($_SESSION["username"])) {
+    $dbh = connectDB();
+    $statement = $dbh->prepare("SELECT firstLogin FROM Employee WHERE username = :username");
+    $statement->bindValue(":username", $_SESSION["username"]);
+    $statement->execute();
+    $firstLogin = $statement->fetchAll();
+    if ($firstLogin[0][0] == 1) {
+      echo "This is your first login. You need to reset your password";
+      ?>
+        <form method="post">
+        <p>New Password:<input type="text" name="New_Password"> <br> </p>
+        <input type="submit" name="Reset" value="Reset"> <br>
+        </form> 
+      <?php
+      exit;
+    }
+}
 ?>
 
 <!DOCTYPE html>

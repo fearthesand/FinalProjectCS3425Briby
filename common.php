@@ -86,5 +86,8 @@
         $statement->bindValue(":username", $username);
         $statement->bindValue(":pass", hash('sha256', $password));
         $statement->execute();
+        $statement = $dbh->prepare("UPDATE Employee SET firstLogin = false WHERE username = :username");
+        $statement->bindValue(":username", $username);
+        $statement->execute();
     }
 ?>
