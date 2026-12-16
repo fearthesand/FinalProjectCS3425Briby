@@ -1,6 +1,6 @@
  <?php
 require "db.php";
-require_once 'common.php';
+require_once "common.php";
 session_start();
 $error = "";
 $showReset = !empty($_SESSION["firstLogin"]);
