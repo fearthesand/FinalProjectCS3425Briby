@@ -60,6 +60,10 @@ function getEmployeeIdByUsername($username) {
     return $id ? (int)$id : 0;
 }
 
+function getAllProducts() {
+    return connectDB()->query("SELECT productID, name, price, stockQuantity FROM Product ORDER BY productID")->fetchAll(PDO::FETCH_ASSOC);
+}
+
 function restockProduct($productId, $newStock, $employeeId) {
     $pdo = connectDB();
     $stmt = $pdo->prepare("SELECT stockQuantity FROM Product WHERE productID = ?");
