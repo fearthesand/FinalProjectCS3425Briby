@@ -4,7 +4,9 @@ session_start();
 if ( isset($_POST["login"]) ) {
     if (authenicatedCust($_POST["username"], $_POST["pwd"]) == 1) {
         $_SESSION["username"]=$_POST["username"];
-        header("LOCATION:cust_main.php");
+        if (isset($_SESSION["Customer"])) {
+            header("LOCATION:cust_main.php");
+        }
         return;
     }
     else {

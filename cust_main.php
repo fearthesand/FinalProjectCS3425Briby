@@ -6,6 +6,7 @@
         exit;
     }
     if (isset($_POST["Login"])) {
+        $_SESSION["Customer"]="Customer";
         header("LOCATION:login.php");
     }
     if (isset($_POST["Register"])) {
