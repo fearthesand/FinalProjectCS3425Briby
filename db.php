@@ -46,7 +46,7 @@ function getAllProducts(): array {
     ")->fetchALL();
 }
 
-function authenicatedEmployee(string $username, string $password): array {
+function authenicatedEmployee(string $username, string $password): int {
     $pdo = getDB();
     $stmt = $pdo->prepare("SELECT employeeID FROM Employee WHERE username = ? AND password_hash = ?");
     $stmt->execute([$username, hash('sha256', $password)]);

@@ -5,6 +5,7 @@ if ( isset($_POST["login"]) ) {
     if (isset($_SESSION["Customer"])) {
         if (authenicatedCust($_POST["username"], $_POST["pwd"]) == 1) {
             $_SESSION["username"]=$_POST["username"];
+            unset($_SESSION["Customer"]);
             header("LOCATION:cust_main.php");
             return;
         }   

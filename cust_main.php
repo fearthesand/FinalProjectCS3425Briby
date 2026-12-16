@@ -24,6 +24,7 @@
     if (isset($_POST["logout"])) {
         session_destroy();
     }
+    //if (isset($_POST("Change Password"))) {
 ?>
 
 <!DOCTYPE html>
@@ -34,6 +35,15 @@
     <input type="submit" name="Shop" value="Shop">
     <input type="submit" name="Login" value="Login">
     <input type="submit" name="Register" value="Register">
+    <?php
+    if (isset($_SESSION["username"]) ) {
+        ?>
+        <input type="submit" name="Cart" value="Cart">
+        <input type="submit" name="My Orders" value="My Orders">
+        <input type="submit" name="Change Password" value="Change Password">
+        <?php
+    }
+    ?>  
     </form>
 
     <h1>Shop by category</h1>
@@ -46,15 +56,21 @@
     </select>
     <input type="submit" name="Go" value="Go">
     </form> <br>
-
-    <form method="post">
-    <input type="submit" name="Login" value="Login"><span> to add items to your cart </span>
-    </form>
+    
+    <?php
+    if (!isset($_SESSION["username"])) {
+        ?>
+        <form method="post">
+        <input type="submit" name="Login" value="Login"><span> to add items to your cart </span>
+        </form>
+        <?php
+    }
+    ?>
 </body>
 </html>
 
 <?php
-    if (isset($_SESSION["username"]) ) {
+    if (isset($_SESSION["username"])) {
         ?>
         <form method="post" >
         <p align="right">
