@@ -66,9 +66,9 @@ $products = $isLoggedIn ? getAllProducts() : [];
         </tr>
         <?php foreach ($products as $p): ?>
         <tr>
-            <td>?= (int)$p["productID"] ?></td>
-            <td>?= e($p["name"]) ?></td>
-            <td>?= (int)$p["stockQuantity"] ?></td>
+            <td><?= (int)$p["productID"] ?></td>
+            <td><?= e($p["name"]) ?></td>
+            <td><?= (int)$p["stockQuantity"] ?></td>
             <td>
                 <form method="post">
                     <input type="hidden" name="product_id" value="<?= (int)$p["productID"] ?>">
