@@ -155,18 +155,35 @@
     <?php endif; ?>
         
     <?php
-     if (isset($_POST["Cart"]) || isset($_POST["remove_cart"]) || isset($_POST["update_cart"]) && isset($_SESSION["username"])) {
+     if ((isset($_POST["Cart"]) || isset($_POST["remove_cart"]) || isset($_POST["update_cart"]) || isset($_POST["checkout"])) && isset($_SESSION["username"])) {
         $customerId = getCustomerIdByUsername($_SESSION["username"]);
+        $checkoutMsg = "";
 
         if (isset($_POST["remove_cart"])) {
             removeFromCart($customerId, (int)$_POST["product_id"]);
         } elseif (isset($_POST["update_cart"])) {
             updateCartQuantity($customerId, (int)$_POST["product_id"], (int)$_POST["quantity"]);
+        } elseif (isset($_POST["checkout"])) {
+            $res = checkoutCart($customerId]);
+            if ($res["success"]) {
+                $checkoutMsg = "Checkout successful! Your order number is #" . $res["order_id"] . ".";
+            } else {
+                $pName = $res["product"]["name"] ?? "Item";
+                $avail = (int)$res["product"]["stockQuantity"] ?? 0);
+                $disc = !empty($res["product"]["inDiscontinued"]);
+                $reason = $disc ? "has been discontinued" : "only has {$avail} available in stock";
+                $checkoutMsg = "Checkout aborted: '{$pName}' {$reason}. Please update the quantity or remove this item from your cart.";
+            }
         }
         
         $cartItems = getCartItems($customerId);
         ?>
         <h1>Your Shopping Cart</h1>
+
+        <?php if ($checkoutMsg): ?>
+            <p><strong><?= e($checkoutMsg) ?></strong></p>
+        <?php endif; ?>
+         
         <?php if (empty($cartItems)): ?>
             <p>Your cart is empty.</p>
         <?php else: ?>
@@ -202,6 +219,9 @@
                 <?php endforeach; ?>
             </table>
             <h3>Total: $<?= number_format($total, 2) ?></h3>
+            <form method="post">
+                <input type="submit" name="checkout" value="Checkout">
+            </form>
         <?php endif; ?>
         <br>
         <form method="post">
