@@ -15,7 +15,7 @@ if ( isset($_POST["login"]) ) {
         }
     }    
     if (isset($_SESSION["Emp"])) {
-        if (authenicateEmployee($_POST["username"], $_POST["pwd"]) == 1) {
+        if (authenicatedEmployee($_POST["username"], $_POST["pwd"]) == 1) {
             $_SESSION["username"]=$_POST["username"];
             header("LOCATION:emp_main.php");
             return;
