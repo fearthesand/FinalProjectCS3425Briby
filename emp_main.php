@@ -9,19 +9,6 @@ if (isset($_POST["Login"])) {
 $error = "";
 $showReset = !empty($_SESSION["firstLogin"]);
 
-if (isset($_POST['reset_password']) && isset($_SESSION["employeeID"])) {
-  $newPass = $_POST["new_password"] ?? "";
-  $confirm = $_POST["confirm_password"] ?? "";
-  if ($newPass === "" || $newPass !== $confirm) {
-    $error = "Passwords must match and cannot be empty.";
-    $showReset = true;
-  } else {
-    resetEmployeePassword((int)$_SESSION["employeeID"], $newPass);
-    $_SESSION["firstLogin"] = false;
-    header("LOCATION: emp_main.php");
-    exit;
-  }
-}
 if (isset($_POST["logout"])) {
         session_destroy();
     }
