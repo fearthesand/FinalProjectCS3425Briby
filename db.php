@@ -56,6 +56,15 @@ function removeFromCart($customerId, $productId) {
     $stmt = connectDB()->prepare("DELETE FROM has_in_cart WHERE customerID = ? AND productID = ?");
     $stmt->execute([$customerId, $productId]);
 }
+
+function updateCartQuantity($customerId, $productId, $qty) {
+    if ($qty <= 0) {
+        removeFromCart($customerId, $productId);
+        return;
+    }
+    $stmt = connectDB()->prepare("UPDATE has_in_cart SET quantity = ? WHERE customerID = ? AND productID = ?");
+    $stmt->execute([$qty, $customerId, $productId]);
+}
     
 
 function authenicatedEmployee($user, $passwd) {
