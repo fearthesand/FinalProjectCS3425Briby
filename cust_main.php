@@ -76,7 +76,7 @@
     }
 
     $cartMessage = "";
-    if (isset($_POST["add_to_cart_]) && isset($_SESSION["username"])) {
+    if (isset($_POST["add_to_cart"]) && isset($_SESSION["username"])) {
         $customerId = getCustomerIdByUsername($_SESSION["username"]);
         addToCart($customerId, (int)$_POST{"product_id"], (int)$_POST["quantity"]);
         $cartMessage = "Added to cart!";
