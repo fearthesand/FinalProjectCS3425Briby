@@ -15,7 +15,7 @@ if ( isset($_POST["login"]) ) {
             echo "incorrect username and password</p>";
         }
     }    
-    if (isset($_SESSION["Emp"])) {
+    if (isset($_SESSION["Employee"])) {
         if (authenicatedEmployee($_POST["username"], $_POST["pwd"]) == 1) {
             $_SESSION["username"]=$_POST["username"];
             header("LOCATION:emp_main.php");
