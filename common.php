@@ -33,6 +33,9 @@
             JOIN Category c ON p.categoryID = c.categoryID
             WHERE c.categoryName = ? AND p.inDiscontinued = FALSE
             ORDER BY p.productID
+            ");
+        $stmt->execute([$categoryName]);
+        return $stmt->fetchAll(PDO::FETCH_BOTH);
     }
 
     function displayOrders($username): void{
