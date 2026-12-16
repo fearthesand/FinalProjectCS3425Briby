@@ -27,8 +27,11 @@ if ($isLoggedIn && $_SERVER["REQUEST_METHOD"] === "POST") {
     if (isset($_POST["restock"])) {
         restockProduct((int)$_POST["product_id"], (int)$_POST["new_stock"], $employeeId);
         $msg = "Stock updated.";
+    } elseif (isset($_POST["change_price"])) {
+        changeProductPrice((int)$_POST["product_id"], (float)$_POST["new_price"], $employeeId);
+        $msg = "Price updates.";
     }
-
+    
 }
 
 $products = $isLoggedIn ? getAllProducts() : [];
