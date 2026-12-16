@@ -14,7 +14,7 @@
     }
 
     function requireEmployee(): void {
-        if ($_SESSION['role'] ?? '') !== 'employee' || empty($_SESSION['user_id'])) {
+        if (($_SESSION['role'] ?? '') !== 'employee' || empty($_SESSION['user_id'])) {
             header('Location: login.php?role=employee');
             exit;
         }

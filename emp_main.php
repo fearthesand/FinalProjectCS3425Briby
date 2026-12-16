@@ -12,7 +12,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $action = $_POST['action'] ?? '';
 
   if ($action === 'restock') {
-    $prodId = (int)($_POST)['product_id'] ?? 0);
+    $prodId = (int)($_POST['product_id'] ?? 0);
     $newStock = (int)($_POST['new_stock'] ?? -1);
     if ($prodId > 0 && $newStock >= 0) {
       restockProduct($prodId, $newStock, $employeeId);
@@ -32,7 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
   } elseif ($action === 'insert_product') {
     $name = trim($_POST['name'] ?? '');
-    $desc = trim($_POST['description'] ?? '';
+    $desc = trim($_POST['description'] ?? '');
     $price = (float)($_POST['price'] ?? 0);
     $stock = (int)($_POST['stock'] ?? 0);
     $catId = (int)($_POST['category_id'] ?? 0);
